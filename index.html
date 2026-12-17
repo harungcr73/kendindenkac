@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kendinden Kaç — Kendi kopyalarından kaç | App Store & Google Play</title>
+<meta name="description" content="Her pili aldığında zaman başa sarılır ve az önceki yolun kırmızı bir kopyaya dönüşür. 480 oda, 75 karakter, tek parmakla oynanan kaçış bulmacası. Tarayıcıda dene, ücretsiz indir.">
+<meta name="theme-color" content="#060b15">
+<link rel="canonical" href="https://harungcr73.github.io/kendindenkac/">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6836091674">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kendinden Kaç — Her rota bir kopya bırakır">
+<meta property="og:description" content="Pili al, zaman başa sarılsın, kendi kopyandan kaç. 480 oda · 75 karakter · tek parmak. Tarayıcıda oyna, ücretsiz indir.">
+<meta property="og:image" content="https://harungcr73.github.io/kendindenkac/assets/img/og.jpg">
+<meta property="og:url" content="https://harungcr73.github.io/kendindenkac/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;0,900;1,700;1,800;1,900&family=JetBrains+Mono:wght@500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Kendinden Kaç: Kaçış Bulmacası","alternateName":"Kendinden Kaç: Escape Yourself","description":"Her pili aldığında zaman başa sarılır ve az önceki rotan kırmızı bir kopyaya dönüşür. 480 oda, 10 kat, 75 karakter, günlük yarış.","genre":["Puzzle","Arcade"],"gamePlatform":["iOS","Android"],"operatingSystem":"iOS, Android","applicationCategory":"Game","contentRating":"4+","inLanguage":["tr","en"],"image":"https://harungcr73.github.io/kendindenkac/assets/img/og.jpg","url":"https://harungcr73.github.io/kendindenkac/","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"sameAs":["https://apps.apple.com/app/id6836091674","https://play.google.com/store/apps/details?id=com.kendindenkac.oyun"]}
+</script>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M3.6 1.8 13.8 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Zm11.3 11.3 2.6 2.6-11.7 6.7 9.1-9.3Zm3.8-3.8 3 1.7c.8.5.8 1.5 0 2l-3 1.7-2.8-2.7 2.8-2.7ZM5.8 1.6l11.7 6.7-2.6 2.6-9.1-9.3Z"/></symbol>
+    <symbol id="snd-on" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="snd-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 5 6m0-6-5 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</defs></svg>
+
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas class="ghost-layer" id="ghost-layer" aria-hidden="true"></canvas>
+<div class="flashred" id="flashred" aria-hidden="true"></div>
+<div class="caught" id="caught" aria-live="polite"><span data-en="Caught by yourself">Kendine yakalandın</span><small data-en="Your cursor's own route came back. Keep moving.">İmlecinin az önceki rotası geri döndü. Hareket etmeye devam et.</small></div>
+
+<!-- GİRİŞ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <canvas id="gate-canvas" aria-hidden="true"></canvas>
+  <button class="chip gate-lang" type="button" data-lang-toggle aria-label="Dil / Language"><b>TR</b>/EN</button>
+  <div class="gate-inner">
+    <img class="gate-logo" src="assets/img/icon.webp" alt="" width="96" height="96">
+    <h1 id="gate-title"><span class="l1" data-en="ESCAPE">KENDİNDEN</span><span data-en="YOURSELF">KAÇ</span></h1>
+    <p class="sub" data-en="Every route leaves a clone">Her rota bir kopya bırakır</p>
+    <div class="gate-choice" id="gate-choice">
+      <button class="btn" type="button" data-gate="on"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#snd-on"/></svg><span data-en="Enter with sound">Sesli gir</span></button>
+      <button class="btn ghost" type="button" data-gate="off"><span data-en="Enter silently">Sessiz gir</span></button>
+    </div>
+    <p class="gate-note" data-en="Headphones recommended. The game's real music and sound effects.">Kulaklık önerilir. Oyunun kendi müziği ve efektleri.</p>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="assets/img/icon.webp" alt="" width="34" height="34"><span><span data-en="Escape">Kendinden</span> <i data-en="Yourself">Kaç</i></span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Bölümler">
+    <a href="#oyna" data-en="Play">Oyna</a>
+    <a href="#mekanik" data-en="Mechanics">Mekanik</a>
+    <a href="#katlar" data-en="Areas">Alanlar</a>
+    <a href="#bolumler" data-en="480 rooms">480 Oda</a>
+    <a href="#karakterler" data-en="Characters">Karakterler</a>
+    <a href="#gunluk" data-en="Daily">Günlük</a>
+    <a href="#indir" data-en="Download">İndir</a>
+  </nav>
+  <div class="nav-tools">
+    <button class="chip" type="button" id="ghost-toggle" aria-pressed="true" title="İmleç kopyası" data-en-alt="Cursor clone"><span data-en="Clone">Kopya</span></button>
+    <button class="chip" type="button" id="snd" aria-pressed="false" aria-label="Ses" data-en-aria="Sound"><svg aria-hidden="true"><use href="#snd-off"/></svg></button>
+    <button class="chip" type="button" data-lang-toggle aria-label="Dil / Language"><b>TR</b>/EN</button>
+    <button class="chip menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Menü" data-en-aria="Menu"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <p class="kicker"><span class="dot"></span><span data-en="Free on App Store &amp; Google Play">App Store ve Google Play'de ücretsiz</span></p>
+      <h1 id="hero-title"><span class="l1" data-en="ESCAPE">KENDİNDEN</span><span class="l2" data-en="YOURSELF">KAÇ</span></h1>
+      <p class="tag" data-en="Grab the cell. Time rewinds. Your past self hunts you.">Pili al. Zaman başa sarılsın. Geçmişin peşine düşsün.</p>
+      <p class="desc" data-en="Every time you grab a cell, the room rewinds and the route you just ran becomes a red clone. Plan a path that dodges every version of you, then reach the exit.">Her pili aldığında oda başa sarılır ve az önce koştuğun yol kırmızı bir kopyaya dönüşür. Tüm kopyalarından kaçan rotayı kur, çıkışa ulaş.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6836091674" rel="noopener" data-store="ios"><svg aria-hidden="true"><use href="#apple"/></svg><span><small data-en="Download on the">App Store'dan</small><b data-en="App Store">İndir</b></span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.kendindenkac.oyun" rel="noopener" data-store="android"><svg aria-hidden="true"><use href="#play"/></svg><span><small data-en="Get it on">Hemen al</small><b>Google Play</b></span></a>
+      </div>
+      <div class="hero-cta"><a class="btn red" href="#oyna" data-en="Play it here first">Önce burada oyna</a></div>
+      <div class="hero-meta"><span data-en="480 rooms">480 oda</span><span data-en="75 characters">75 karakter</span><span data-en="One thumb">Tek parmak</span><span data-en="Works offline">İnternetsiz</span></div>
+    </div>
+    <div class="reveal d2">
+      <div class="device" id="hero-device">
+        <span class="live" data-en="LIVE · AUTOPILOT">CANLI · OTOPİLOT</span>
+        <canvas id="hero-canvas" aria-label="Oyundan canlı gösterim: turkuaz oyuncu pilleri topluyor, kırmızı kopyalar eski rotalarını tekrar ediyor" role="img"></canvas>
+        <span class="cap" id="hero-cap">—</span>
+      </div>
+    </div>
+  </div>
+  <span class="hero-hint" data-en="scroll · then play">kaydır · sonra oyna</span>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- FİKİR -->
+<section class="sec" id="fikir" aria-labelledby="fikir-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" data-en="The idea">Fikir</p>
+      <h2 id="fikir-title"><span data-en="Your worst enemy">En büyük düşmanın</span><br><em data-en="is 6 seconds ago">6 saniye önceki sensin</em></h2>
+    </div>
+    <div class="steps">
+      <article class="step reveal"><div class="ic y" aria-hidden="true">⚡</div><h3 data-en="Grab the cell">Pili al</h3><p data-en="Each room hides a few energy cells. Only the glowing one can be taken, in order.">Her odada birkaç enerji pili var. Sırayla, yalnızca parlayanı alabilirsin.</p></article>
+      <article class="step reveal d1"><div class="ic t" aria-hidden="true">⟲</div><h3 data-en="Time rewinds">Zaman sarılır</h3><p data-en="The moment you touch it you're back at the start, and the room plays back everything you did.">Dokunduğun an başlangıca dönersin ve oda yaptığın her hareketi geri oynatır.</p></article>
+      <article class="step reveal d2"><div class="ic r" aria-hidden="true">◉</div><h3 data-en="Dodge yourself">Kendinden kaç</h3><p data-en="Every old route becomes a red clone that runs it again. Touch one and the run is over.">Her eski rotan, onu yeniden koşan kırmızı bir kopyaya dönüşür. Birine değersen biter.</p></article>
+    </div>
+    <p class="quote reveal" data-en-html="The more you run, the more <em>you</em> are in the room.">Ne kadar çok koşarsan odada o kadar çok <em>sen</em> olur.</p>
+  </div>
+</section>
+
+<!-- OYNA -->
+<section class="sec play-sec" id="oyna" aria-labelledby="oyna-title">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="kicker c"><span class="dot"></span><span data-en="Playable · real rooms from the game">Oynanabilir · oyundaki gerçek odalar</span></p>
+      <h2 id="oyna-title"><span data-en="Play">Şimdi</span> <span class="t" data-en="now">oyna</span></h2>
+      <p class="lead" data-en="Same rooms, same rules, same timings as the app. Drag anywhere on the room (or use WASD / arrows) to run.">Uygulamadaki odaların, kuralların ve sürelerin aynısı. Koşmak için odada herhangi bir yere basıp sürükle (ya da WASD / ok tuşları).</p>
+    </div>
+    <div class="play">
+      <div class="arena reveal" id="arena">
+        <div class="device">
+          <div class="hud" aria-live="off">
+            <span class="pill cell">⚡ <span id="hud-cells">0/3</span></span>
+            <span class="pill" id="hud-clones" title="Kopyalar">◉ 0</span>
+            <span class="pill time" id="hud-time">⏱ 11</span>
+          </div>
+          <div class="phase-bar" aria-hidden="true"><i id="hud-bar"></i></div>
+          <canvas id="play-canvas" tabindex="0" aria-label="Oyun alanı. Ok tuşları ya da WASD ile hareket et, R ile yeniden başla." data-en-aria="Game room. Move with arrow keys or WASD, R to restart."></canvas>
+          <div class="toastg" id="toast" role="status"></div>
+          <div class="overlay on" id="ov">
+            <div id="ov-body"></div>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="panel reveal">
+          <div class="room-top">
+            <div><small id="room-world">—</small><h3 id="room-name">—</h3></div>
+            <div class="best"><span data-en="Your best">En iyin</span><b id="room-best">☆☆☆</b></div>
+          </div>
+          <p class="room-hint" id="room-hint">—</p>
+          <div class="room-facts" id="room-facts"></div>
+        </div>
+        <div class="panel reveal d1">
+          <h4><span data-en="Room tour · one from each area">Oda turu · her alandan bir</span><span id="tour-stars" class="pill cell">★ 0</span></h4>
+          <div class="tour" id="tour"></div>
+        </div>
+        <div class="panel reveal d2">
+          <h4 data-en="Your runner">Koşucun</h4>
+          <div class="skins" id="mini-skins"></div>
+        </div>
+        <div class="panel reveal d3">
+          <div class="keys">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd> <span data-en="run">koş</span></span>
+            <span><kbd>R</kbd> <span data-en="restart">yeniden</span></span>
+            <span><kbd>N</kbd> <span data-en="next room">sonraki oda</span></span>
+            <span data-en="Touch: press anywhere and drag">Dokunmatik: herhangi bir yere bas, sürükle</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEKANİK -->
+<section class="sec" id="mekanik" aria-labelledby="mekanik-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" data-en="Mechanics · live from real rooms">Mekanikler · gerçek odalardan canlı</p>
+      <h2 id="mekanik-title"><span data-en="Six rules.">Altı kural.</span><br><em data-en="Endless routes.">Sonsuz rota.</em></h2>
+      <p class="lead" data-en="Each card below is an actual room from the game, solved live by an autopilot.">Aşağıdaki her kart oyundaki gerçek bir oda; otopilot onu canlı çözüyor.</p>
+    </div>
+    <div class="mechs" id="mechs"></div>
+  </div>
+</section>
+
+<!-- ALANLAR -->
+<section class="hs" id="katlar" aria-labelledby="katlar-title">
+  <div class="hs-pin">
+    <div class="hs-head">
+      <div>
+        <p class="kicker" data-en="From the generators to the core">Jeneratörlerden çekirdeğe</p>
+        <h2 id="katlar-title"><span data-en="8 areas,">8 alan,</span> <em data-en="10 floors">10 kat</em></h2>
+      </div>
+      <p class="hs-count"><b id="hs-n">01</b> / 08</p>
+    </div>
+    <div class="hs-track" id="hs-track"></div>
+    <div class="hs-progress"><i id="hs-bar"></i></div>
+  </div>
+</section>
+
+<!-- 480 ODA -->
+<section class="sec" id="bolumler" aria-labelledby="bolumler-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" data-en="Every room in the game">Oyundaki her oda</p>
+      <h2 id="bolumler-title"><span data-en="480 rooms.">480 oda.</span> <em data-en="All of them, here.">Hepsi burada.</em></h2>
+      <p class="lead" data-en="Pick a floor, tap a room to see its layout, then play it right here. 80 areas, 1440 stars to collect.">Bir kat seç, odaya dokun, planını gör ve hemen burada oyna. 80 alan, toplanacak 1440 yıldız.</p>
+    </div>
+    <div class="floors reveal" id="floors" role="tablist" aria-label="Katlar"></div>
+    <div class="map">
+      <div class="rooms reveal" id="rooms"></div>
+      <aside class="preview reveal d1" aria-live="polite">
+        <canvas id="pv-canvas" aria-hidden="true"></canvas>
+        <div class="info">
+          <small id="pv-world">—</small>
+          <h4 id="pv-name">—</h4>
+          <div class="facts" id="pv-facts"></div>
+          <button class="btn sm" type="button" id="pv-play" data-en="Play this room">Bu odayı oyna</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- KARAKTERLER -->
+<section class="sec" id="karakterler" aria-labelledby="kar-title">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker" data-en="The crew">Ekip</p>
+      <h2 id="kar-title"><span data-en="75 characters.">75 karakter.</span> <em data-en="One of them is you.">Biri sensin.</em></h2>
+      <p class="lead" data-en="50 outfits unlock with stars, 25 luxury looks with gems. Pick one and it becomes your runner in the room above.">50 kıyafet yıldızla, 25 lüks görünüm elmasla açılır. Birini seç, yukarıdaki odada koşucun o olsun.</p>
+    </div>
+    <figure class="crew-art reveal">
+      <img id="crew-img" src="assets/img/crew_a.webp" alt="Kendinden Kaç karakter ekibi" width="1400" height="933" loading="lazy">
+      <div class="sw"><button class="chip" type="button" data-crew="a" aria-pressed="true">I</button><button class="chip" type="button" data-crew="b" aria-pressed="false">II</button></div>
+    </figure>
+    <div class="crew-grid">
+      <div class="skin-wall reveal" id="skin-wall"></div>
+      <div class="skin-card reveal d1" id="skin-card" style="--c:#3fe0d2">
+        <div class="big" aria-hidden="true"></div>
+        <h4 id="sk-name">—</h4>
+        <p id="sk-cost">—</p>
+        <a class="btn sm" href="#oyna" data-en="Run with this one">Bununla koş</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GÜNLÜK -->
+<section class="sec" id="gunluk" aria-labelledby="gunluk-title">
+  <div class="wrap">
+    <div class="daily reveal">
+      <div>
+        <p class="kicker" style="color:var(--gold)" data-en="Daily race · same room for everyone">Günlük yarış · herkese aynı oda</p>
+        <h3 id="gunluk-title"><span data-en="Today's">Bugünün</span> <em data-en="room">odası</em></h3>
+        <p data-en="Every day at 00:00 UTC everyone gets the same new room. Chase your personal best time. This is exactly the room the app shows today.">Her gün UTC 00.00'da herkes aynı yeni odaya geçer. Kendi rekor süreni kovala. Bu, uygulamanın bugün gösterdiği odanın ta kendisi.</p>
+        <div class="today"><b id="dl-num">—</b><div><span id="dl-name">—</span><small id="dl-world">—</small></div></div>
+        <div class="cd"><small data-en="Next room in">Yeni oda için</small><b id="dl-cd">--:--:--</b></div>
+        <p><button class="btn" type="button" id="dl-play" style="background:linear-gradient(180deg,#ffe07a,#f2b82e);color:#2a1d00" data-en="Try today's room">Bugünün odasını dene</button></p>
+      </div>
+      <canvas id="dl-canvas" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- EKRANLAR -->
+<section class="sec" id="ekranlar" aria-labelledby="ekran-title" style="padding-bottom:60px">
+  <div class="wrap sec-head reveal">
+    <p class="kicker" data-en="From the app">Uygulamadan</p>
+    <h2 id="ekran-title"><span data-en="In your pocket">Cebinde</span> <em data-en="as well">da</em></h2>
+  </div>
+  <div class="shots" id="shots"></div>
+</section>
+
+<div class="band" aria-label="Sayılarla">
+  <div class="wrap">
+    <div class="num-cell"><b data-count="480">0</b><span data-en="rooms">oda</span></div>
+    <div class="num-cell"><b data-count="80">0</b><span data-en="areas">alan</span></div>
+    <div class="num-cell"><b data-count="10">0</b><span data-en="floors">kat</span></div>
+    <div class="num-cell"><b data-count="75">0</b><span data-en="characters">karakter</span></div>
+    <div class="num-cell"><b data-count="1440">0</b><span data-en="stars">yıldız</span></div>
+    <div class="num-cell"><b data-count="1">0</b><span data-en="thumb">parmak</span></div>
+  </div>
+</div>
+
+<!-- İNDİR -->
+<section class="final" id="indir" aria-labelledby="indir-title">
+  <div class="final-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker c"><span class="dot"></span><span data-en="Free · no account · offline">Ücretsiz · hesapsız · internetsiz</span></p>
+    <h2 id="indir-title"><span data-en="Outrun">Kendinden</span> <em data-en="yourself">kaç</em></h2>
+    <p class="lead" data-en="480 rooms are waiting. Your clones are already running.">480 oda seni bekliyor. Kopyaların çoktan koşmaya başladı.</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/app/id6836091674" rel="noopener" data-store="ios"><svg aria-hidden="true"><use href="#apple"/></svg><span><small data-en="Download on the">App Store'dan</small><b data-en="App Store">İndir</b></span></a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.kendindenkac.oyun" rel="noopener" data-store="android"><svg aria-hidden="true"><use href="#play"/></svg><span><small data-en="Get it on">Hemen al</small><b>Google Play</b></span></a>
+    </div>
+    <div class="qrs">
+      <a class="qr" href="https://apps.apple.com/app/id6836091674" rel="noopener"><img src="assets/img/qr-appstore.svg" alt="App Store QR kodu" width="128" height="128" loading="lazy">APP STORE</a>
+      <a class="qr" href="https://play.google.com/store/apps/details?id=com.kendindenkac.oyun" rel="noopener"><img src="assets/img/qr-play.svg" alt="Google Play QR kodu" width="128" height="128" loading="lazy">GOOGLE PLAY</a>
+    </div>
+    <p class="final-small" data-en="iPhone &amp; iPad (iOS) · Android · Rated 4+">iPhone ve iPad (iOS) · Android · 4+ yaş</p>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-label="Destek">
+  <div class="wrap support">
+    <a class="sup reveal" href="destek/"><b data-en="Support">Destek</b><span data-en="Questions about rooms, stars, lives and gems.">Odalar, yıldızlar, canlar ve elmaslarla ilgili sorular.</span><em>→ /destek</em></a>
+    <a class="sup reveal d1" href="gizlilik/"><b data-en="Privacy">Gizlilik</b><span data-en="No account, no personal data. Progress stays on your device.">Hesap yok, kişisel veri yok. İlerlemen cihazında kalır.</span><em>→ /gizlilik</em></a>
+    <a class="sup reveal d2" href="mailto:harunge53@gmail.com?subject=Kendinden%20Ka%C3%A7"><b data-en="Write to us">Bize yaz</b><span data-en="A bug, an idea or a room you love.">Bir hata, bir fikir ya da sevdiğin bir oda.</span><em>harunge53@gmail.com</em></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Kendinden Kaç · <span data-en="Every route leaves a clone.">Her rota bir kopya bırakır.</span></span>
+    <nav aria-label="Alt menü"><a href="destek/" data-en="Support">Destek</a><a href="gizlilik/" data-en="Privacy">Gizlilik</a><a href="https://apps.apple.com/app/id6836091674" rel="noopener">App Store</a><a href="https://play.google.com/store/apps/details?id=com.kendindenkac.oyun" rel="noopener">Google Play</a></nav>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
